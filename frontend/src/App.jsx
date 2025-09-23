@@ -16,7 +16,7 @@ function App() {
   // handle predict button click
   const handlePredict = async () => {
     try {
-      const response = await fetch('http://localhost:8000/predict', {
+      const response = await fetch('https://tumour-predictor.onrender.com/predict', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ features: features.map(Number) })
