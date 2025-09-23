@@ -24,6 +24,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 model_path = os.path.join(BASE_DIR, "models", "logistic_regression_model.pkl")
 model = joblib.load(model_path)
 
+print("BASE_DIR:", BASE_DIR)
+print("MODEL PATH:", model_path)
+print("Exists?", os.path.exists(model_path))
+
 class TumourFeatures(BaseModel):
     features: list[float]
     
