@@ -19,7 +19,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-model = joblib.load('models/logistic_regression_model.pkl')
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, "models", "logistic_regression_model.pkl")
+model = joblib.load(model_path)
 
 class TumourFeatures(BaseModel):
     features: list[float]
